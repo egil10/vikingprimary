@@ -7,13 +7,11 @@ and supported by Norwegian donors.
 ## Structure
 
 ```
-public/
-  index.html      # single-page landing site
-  styles.css
-  images/
-    school-hero.jpeg
+index.html        # single-page landing site
+styles.css
+images/
+  school-hero.jpeg
 resources/        # source docs (PDFs, budget, original photo)
-vercel.json       # serves ./public as static site
 ```
 
 ## Local preview
@@ -21,20 +19,20 @@ vercel.json       # serves ./public as static site
 Any static server works, for example:
 
 ```bash
-npx serve public
+npx serve .
 # or
-python -m http.server -d public 5173
+python -m http.server 5173
 ```
 
-Then open `http://localhost:3000` (or whichever port the server prints).
+Then open the URL the server prints.
 
 ## Deploy to Vercel
 
+Vercel auto-detects this as a static site — no settings needed.
+
 1. Push this repo to GitHub.
-2. In Vercel, **Add New → Project** and import the repo.
-3. Framework preset: **Other**. Build command: *(leave empty)*.
-   Output directory: **public** (already set in `vercel.json`).
-4. Deploy. Every push to `main` will redeploy.
+2. In Vercel, **Add New → Project** and import the repo. Accept the defaults.
+3. Deploy. Every push to `main` will redeploy.
 
 Or from the CLI:
 
@@ -46,11 +44,9 @@ vercel --prod  # production
 
 ## Updating content
 
-All copy lives in `public/index.html`. Colours live as CSS custom properties at
-the top of `public/styles.css` (`--green-800`, `--gold`, etc.). Replace the
-hero photo at `public/images/school-hero.jpeg` — keep the same filename and
-aspect ratio-wise-ish a landscape-ish portrait composition for the crop to
-look right.
+All copy lives in `index.html`. Colours live as CSS custom properties at the
+top of `styles.css` (`--green-800`, `--gold`, etc.). Replace the hero photo
+at `images/school-hero.jpeg` — keep the same filename.
 
 ## Contact
 
