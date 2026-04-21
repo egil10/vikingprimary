@@ -9,9 +9,11 @@ and supported by Norwegian donors.
 ```
 index.html        # single-page landing site
 styles.css
-images/
+images/           # hero photo, latest school photos, and short videos
   school-hero.jpeg
 resources/        # source docs (PDFs, budget, original photo)
+AGENTS.md         # workflow notes for future Codex/agent sessions
+CLAUDE.md         # pointer to AGENTS.md for Claude sessions
 ```
 
 ## Local preview
@@ -45,8 +47,12 @@ vercel --prod  # production
 ## Updating content
 
 All copy lives in `index.html`. Colours live as CSS custom properties at the
-top of `styles.css` (`--green-800`, `--gold`, etc.). Replace the hero photo
-at `images/school-hero.jpeg` — keep the same filename.
+top of `styles.css` (`--green-800`, `--gold`, etc.).
+
+For new media, add photos/videos to `images/`, reference them from the school
+life section, and use descriptive alt text plus `loading="lazy"` on non-hero
+images. Replace the hero photo at `images/school-hero.jpeg` only when the
+first viewport should change.
 
 ## Contact
 
